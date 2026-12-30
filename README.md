@@ -1,5 +1,8 @@
 # CommitCode
 
+<img width="365" height="607" alt="image" src="https://github.com/user-attachments/assets/e243eb0d-8b10-496a-8dd9-3fb99260de26" />
+
+
 Saves your accepted LeetCode, GeeksForGeeks, CodeChef and Codeforces solutions to a folder on your computer and, only if you turn it on, to your own GitHub repo.
 
 ## Install (Chrome, Edge, Brave; version 122 or newer)
