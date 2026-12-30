@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "CommitCode",
+  "version": "1.0.0",
+  "description": "Saves your accepted coding solutions to a folder on your computer and, only if you turn it on, to your own GitHub repo.",
+  "minimum_chrome_version": "122",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "CommitCode" },
+  "options_page": "dashboard.html",
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "notifications"],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*", "https://www.geeksforgeeks.org/*", "https://practice.geeksforgeeks.org/*", "https://www.codechef.com/*", "https://codeforces.com/*"],
+      "js": ["src/hook.js"], "run_at": "document_start", "world": "MAIN"
+    },
+    {
+      "matches": ["https://leetcode.com/*", "https://www.geeksforgeeks.org/*", "https://practice.geeksforgeeks.org/*", "https://www.codechef.com/*", "https://codeforces.com/*"],
+      "js": ["src/content.js"], "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

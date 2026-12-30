@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CommitCode</title><link rel="stylesheet" href="ui.css">
+<body><main>
+<header><img src="icons/48.png" alt=""><h1>CommitCode</h1><nav><button data-tab="home">Overview</button><button data-tab="all">Solutions</button><button data-tab="set">Settings</button></nav></header>
+<div id="alert" class="note" role="alert" hidden><div class="row"><span id="alertText" class="grow"></span><button id="alertGo" class="go"></button></div></div>
+<section id="home" class="grid">
+  <div class="panel wide"><div class="nums"><div><b id="streak"></b>day streak</div><div><b id="total"></b>problems solved</div><div><b id="week"></b>in the last 7 days</div></div><div id="heat" class="heat" role="img"></div></div>
+  <div class="panel wide"><h2>Review queue</h2><div id="queue"></div></div>
+  <div class="panel"><h2>By difficulty</h2><div id="diff"></div></div><div class="panel"><h2>By platform</h2><div id="plat"></div></div>
+</section>
+<section id="all" class="panel" hidden><div class="row"><input id="q" class="grow" type="search" placeholder="Search title, topic or platform" aria-label="Search solutions"><button id="pushAll">Save all again</button></div><div id="list"></div></section>
+<section id="set" class="grid" hidden>
+  <div class="panel"><h2>Folder on this computer</h2><p class="mute">Files go straight to a folder you pick. Nothing leaves your computer.</p><p id="folderState"></p><div class="row"><button id="pick" class="go">Choose folder</button><button id="unpick">Stop using it</button></div></div>
+  <div class="panel"><h2>GitHub (optional)</h2><p class="mute">Off until you add a token. When on, your code, notes and problem details go to your repo on GitHub.</p>
+    <div id="ghOff"><label>Fine-grained token<input id="token" type="password" autocomplete="off" spellcheck="false"></label><p class="small mute">On GitHub: Settings, Developer settings, Fine-grained tokens. Pick one private repo and give it Contents: Read and write.</p><button id="saveToken" class="go">Check and save token</button></div>
+    <div id="ghOn"><p id="ghState"></p><label>Repo (owner/name)<input id="repo" list="repos" spellcheck="false"><datalist id="repos"></datalist></label><div class="row"><button id="useRepo" class="go">Use this repo</button><button id="newRepo">Create as private</button><button id="off" class="bad">Remove token</button></div></div>
+    <p id="ghMsg" role="status"></p></div>
+  <div class="panel"><h2>Preferences</h2>
+    <label class="row"><input id="auto" type="checkbox">Save accepted solutions automatically</label><label class="row"><input id="reminders" type="checkbox">Remind me once a day when reviews are due</label>
+    <label>Folder layout<select id="layout"><option value="{platform}/{difficulty}/{title}">Platform / Difficulty / Problem</option><option value="{platform}/{title}">Platform / Problem</option><option value="{topic}/{difficulty}/{title}">Topic / Difficulty / Problem</option><option value="{title}">Flat</option><option value="custom">Custom</option></select></label>
+    <label id="customWrap">Custom layout<input id="custom" spellcheck="false"><span class="small mute">Use {platform}, {difficulty}, {topic}, {title}, {id}</span></label>
+    <label>Theme<select id="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="panel"><h2>Your data</h2><p class="mute">Solutions, notes and review dates live in this Chrome profile. Backups leave out your token.</p><div class="row"><button id="export">Export backup</button><button id="import">Import backup</button><input id="file" type="file" accept=".json" hidden><button id="wipe" class="bad">Delete everything here</button></div><p id="dataMsg" role="status"></p></div>
+</section></main><script type="module" src="src/dashboard.js"></script></body></html>
